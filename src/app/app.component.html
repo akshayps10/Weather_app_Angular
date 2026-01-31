@@ -1,0 +1,25 @@
+<div class="container">
+  <h1>Weather App</h1>
+
+  <div class="search">
+    <input
+      type="text"
+      [(ngModel)]="city"
+      placeholder="Enter city name"
+      class="input"
+    />
+    <button (click)="getWeather()" class="btn">Search</button>
+  </div>
+
+  <div *ngIf="loading" class="loading">Loading...</div>
+
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <div *ngIf="weather && !loading" class="weather-info">
+    <h2>{{ city }}</h2>
+    <p><strong>Temperature:</strong> {{ weather.temperature }}°C</p>
+    <p><strong>Condition:</strong> {{ weather.weather_descriptions[0] }}</p>
+    <p><strong>Humidity:</strong> {{ weather.humidity }}%</p>
+    <p><strong>Wind Speed:</strong> {{ weather.wind_speed }} km/h</p>
+  </div>
+</div>
